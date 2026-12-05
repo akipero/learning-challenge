@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漢字チャレンジ小学校1年生編｜だい2かい</title>
+<style>
+:root{color-scheme:light;--text:#172e32;--muted:#3b5354;--teal:#006b5a;--line:#d5e3dc;--blue:#0866a3;--paper:#fffefb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f2f6ef;color:var(--text);font-family:system-ui,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+main,footer{max-width:790px;margin:auto;padding-inline:clamp(12px,4vw,32px)}
+header{margin:clamp(14px,4vw,34px) 0 16px;padding:clamp(16px,4vw,30px);background:#10594d;color:white;border-radius:22px}
+h1{font-size:clamp(1.35rem,4.4vw,2.25rem);line-height:1.3;margin:0}
+header p{margin:.5rem 0 0;color:#ebf5ef;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:0 0 14px}
+nav a{display:grid;place-items:center;min-height:44px;background:var(--paper);color:var(--teal);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:1.18rem;font-weight:700}
+nav a:hover,button:hover{background:#e4f3ed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.guide{font-size:.94rem;color:var(--muted);margin:0 0 14px}
+.card{background:var(--paper);margin:0 0 16px;padding:clamp(12px,3vw,22px);border:1px solid var(--line);border-radius:18px;scroll-margin-top:12px}
+.card:target{outline:2px solid var(--teal)}
+.summary{display:grid;grid-template-columns:clamp(76px,18vw,126px) minmax(0,1fr);gap:clamp(10px,3vw,22px)}
+.model{text-align:center}
+.hero,.frame{border:1px solid var(--line);background-color:#fafffc;background-image:linear-gradient(to right,transparent 49%,#d9e5df 49%,#d9e5df 51%,transparent 51%),linear-gradient(to bottom,transparent 49%,#d9e5df 49%,#d9e5df 51%,transparent 51%);border-radius:9px;display:block;width:100%;height:auto}
+.ink{fill:none;stroke:var(--text);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.hero{padding:6%;stroke-width:5}
+.hero.playing use{stroke:var(--blue)}
+.count,.label,dt,h3{font-weight:750;color:var(--teal)}
+.count{display:inline-block;font-size:.88rem;margin:.25rem 0}
+.readings{margin:0}
+.readings>div{display:grid;grid-template-columns:4.5em 1fr;gap:.3em;margin-bottom:.15em;align-items:baseline}
+dt,.label,h3{font-size:.94rem}
+dd{margin:0}
+.readings ul{display:flex;flex-wrap:wrap;gap:0 .75em;list-style:none;padding:0;margin:0}
+.example{display:grid;gap:2px;margin:.45em 0 0;line-height:1.9;font-size:clamp(1.02rem,2.8vw,1.25rem)}
+rt{font-size:.54em}
+ruby.target{color:var(--blue);font-weight:750}
+.order{margin-top:10px;border-top:1px solid var(--line);padding-top:9px}
+.order-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+h3{margin:0}
+button{min-height:44px;border:1px solid #a8cfc2;border-radius:9px;background:#edfaf4;color:var(--teal);padding:4px 12px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(45px,9vw,66px),1fr));gap:6px 8px;max-width:640px;list-style:none;margin:0;padding:0}
+.frames li{min-width:0;text-align:center;font-size:.78rem;color:var(--muted);font-weight:700}
+.frame{stroke:var(--blue);stroke-width:5.5}
+.finished{stroke:#67787b}
+.frame circle{fill:var(--blue);stroke:white;stroke-width:1.5}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+footer{font-size:.8rem;color:var(--muted);padding-bottom:24px}
+footer a{color:var(--teal)}
+@media(max-width:480px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}.readings>div{grid-template-columns:1fr;gap:0;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white}main,footer{max-width:none;padding:0}header{background:white;color:#172e32;padding:0;margin:0 0 10px}header p{color:#172e32}nav,button{display:none}.card{break-inside:avoid;margin-bottom:8px;padding:8px}.hero,.frame{max-width:70px}.model{text-align:left}.summary{grid-template-columns:76px 1fr}.frames{grid-template-columns:repeat(12,40px)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>漢字チャレンジ小学校1年生編</h1>
+<p>だい2かい ／ ぜん8かい</p>
+</header>
+<nav aria-label="このページの かんじ"><a href="#kanji-11">学</a><a href="#kanji-12">気</a><a href="#kanji-13">九</a><a href="#kanji-14">休</a><a href="#kanji-15">玉</a><a href="#kanji-16">金</a><a href="#kanji-17">空</a><a href="#kanji-18">月</a><a href="#kanji-19">犬</a><a href="#kanji-20">見</a></nav>
+<p class="guide">すうじの じゅんに、あおい てんから あおい せんを なぞろう。</p>
+<article id="kanji-11" class="card" aria-labelledby="kanji-11-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-11-title" class="visually-hidden">学</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="学のおてほん"><defs><path id="kanji-11-s1" d="M29.5,17.25c3.5,3,6.5,7.25,7.75,9.75"/><path id="kanji-11-s2" d="M49,12c1.25,2,4.75,8.25,5.25,11.5"/><path id="kanji-11-s3" d="M75,11c0.25,1.75-0.12,2.75-0.75,4.25c-1.29,3.1-4.25,7.38-6.5,9.75"/><path id="kanji-11-s4" d="M21.25,33.75c-0.12,4.75-2,12.5-3.75,16.25"/><path id="kanji-11-s5" d="M23.5,36.5c17-1.62,42.38-5.5,60-5.75c9.5-0.13,4.12,5.12,0,9"/><path id="kanji-11-s6" d="M37.25,46.5c1,0.25,3.75,0.25,5.5-0.25s18.25-4,20-4s2.75,0.75,1,2.25S54.5,53.5,53,54.75"/><path id="kanji-11-s7" d="M50.75,55.75c4,8.75,7.18,24.67,1.75,38c-2.75,6.75-7.75,1.25-9.75-2"/><path id="kanji-11-s8" d="M15.75,67.75c1.75,1,4.64,1.36,7.5,1c15.88-2,44.43-6.25,61.37-5.5c2.5,0.11,4.72,0.25,6.39,1"/></defs><g><use href="#kanji-11-s1"/><use href="#kanji-11-s2"/><use href="#kanji-11-s3"/><use href="#kanji-11-s4"/><use href="#kanji-11-s5"/><use href="#kanji-11-s6"/><use href="#kanji-11-s7"/><use href="#kanji-11-s8"/></g></svg>
+      <span class="count">8かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>ガク</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>まな（ぶ）</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span><ruby class="target">学<rp>（</rp><rt>がっ</rt><rp>）</rp></ruby><ruby>校<rp>（</rp><rt>こう</rt><rp>）</rp></ruby>で うたを うたいます。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="学の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-11-s1"/><circle cx="29.5" cy="17.25" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use href="#kanji-11-s2"/><circle cx="49" cy="12" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use class="finished" href="#kanji-11-s2"/><use href="#kanji-11-s3"/><circle cx="75" cy="11" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use class="finished" href="#kanji-11-s2"/><use class="finished" href="#kanji-11-s3"/><use href="#kanji-11-s4"/><circle cx="21.25" cy="33.75" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use class="finished" href="#kanji-11-s2"/><use class="finished" href="#kanji-11-s3"/><use class="finished" href="#kanji-11-s4"/><use href="#kanji-11-s5"/><circle cx="23.5" cy="36.5" r="4"/></svg></li><li><span>6</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use class="finished" href="#kanji-11-s2"/><use class="finished" href="#kanji-11-s3"/><use class="finished" href="#kanji-11-s4"/><use class="finished" href="#kanji-11-s5"/><use href="#kanji-11-s6"/><circle cx="37.25" cy="46.5" r="4"/></svg></li><li><span>7</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use class="finished" href="#kanji-11-s2"/><use class="finished" href="#kanji-11-s3"/><use class="finished" href="#kanji-11-s4"/><use class="finished" href="#kanji-11-s5"/><use class="finished" href="#kanji-11-s6"/><use href="#kanji-11-s7"/><circle cx="50.75" cy="55.75" r="4"/></svg></li><li><span>8</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-11-s1"/><use class="finished" href="#kanji-11-s2"/><use class="finished" href="#kanji-11-s3"/><use class="finished" href="#kanji-11-s4"/><use class="finished" href="#kanji-11-s5"/><use class="finished" href="#kanji-11-s6"/><use class="finished" href="#kanji-11-s7"/><use href="#kanji-11-s8"/><circle cx="15.75" cy="67.75" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-12" class="card" aria-labelledby="kanji-12-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-12-title" class="visually-hidden">気</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="気のおてほん"><defs><path id="kanji-12-s1" d="M37.75,9.25c0.25,1.62-0.25,2.75-1,4.25C35.63,15.74,28,25.25,24,29"/><path id="kanji-12-s2" d="M36.5,21.25c1.33-0.03,3.29-0.05,4.8-0.32c9.2-1.68,18.17-3.46,26.98-5.27c1.63-0.33,3.71-0.64,5.21-0.91"/><path id="kanji-12-s3" d="M31.25,32.75c1.5,0.38,3.3,0.26,4.96,0.08c7.67-0.83,19.54-2.58,29.14-4.39c1.94-0.37,3.64-0.41,4.91-0.45"/><path id="kanji-12-s4" d="M18.5,47c1.88,0.75,4,0.88,6.25,0.5c15.08-2.51,35-5.62,48.25-8c4.73-0.85,5.6,0.47,4.5,6.25c-4,21,0.71,40.32,11.5,50c7.25,6.5,6.5,0.75,6-5.25"/><path id="kanji-12-s5" d="M57,51.75c0.12,1.62-0.17,3.03-1,4.75C49.5,70,40.25,82.75,25.75,93.25"/><path id="kanji-12-s6" d="M30,63.75C41.5,68,54.5,78,62.25,90.5"/></defs><g><use href="#kanji-12-s1"/><use href="#kanji-12-s2"/><use href="#kanji-12-s3"/><use href="#kanji-12-s4"/><use href="#kanji-12-s5"/><use href="#kanji-12-s6"/></g></svg>
+      <span class="count">6かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>キ</li><li>ケ</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd>—</dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span>きょうも <ruby>元<rp>（</rp><rt>げん</rt><rp>）</rp></ruby><ruby class="target">気<rp>（</rp><rt>き</rt><rp>）</rp></ruby>に あそびます。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="気の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-12-s1"/><circle cx="37.75" cy="9.25" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-12-s1"/><use href="#kanji-12-s2"/><circle cx="36.5" cy="21.25" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-12-s1"/><use class="finished" href="#kanji-12-s2"/><use href="#kanji-12-s3"/><circle cx="31.25" cy="32.75" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-12-s1"/><use class="finished" href="#kanji-12-s2"/><use class="finished" href="#kanji-12-s3"/><use href="#kanji-12-s4"/><circle cx="18.5" cy="47" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-12-s1"/><use class="finished" href="#kanji-12-s2"/><use class="finished" href="#kanji-12-s3"/><use class="finished" href="#kanji-12-s4"/><use href="#kanji-12-s5"/><circle cx="57" cy="51.75" r="4"/></svg></li><li><span>6</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-12-s1"/><use class="finished" href="#kanji-12-s2"/><use class="finished" href="#kanji-12-s3"/><use class="finished" href="#kanji-12-s4"/><use class="finished" href="#kanji-12-s5"/><use href="#kanji-12-s6"/><circle cx="30" cy="63.75" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-13" class="card" aria-labelledby="kanji-13-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-13-title" class="visually-hidden">九</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="九のおてほん"><defs><path id="kanji-13-s1" d="M41.88,14.38c1,1.38,1.5,3.25,1.5,5.12c0,40.13-9.12,57.5-28.5,68.75"/><path id="kanji-13-s2" d="M13.5,45.75c2.88,0.85,5.78,0.05,8.58-0.66c8.47-2.14,39.88-9.79,40.92-9.84c2.5-0.12,4.75,0.5,4.25,4.75c-0.5,4.25-5.5,20.75-7,32.5c-2.23,17.46,2,19.37,18.21,19.37c13.79,0,19.01-1.07,19.27-10.12"/></defs><g><use href="#kanji-13-s1"/><use href="#kanji-13-s2"/></g></svg>
+      <span class="count">2かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>キュウ</li><li>ク</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>ここの（つ）</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span>どんぐりが <ruby class="target">九<rp>（</rp><rt>ここの</rt><rp>）</rp></ruby>つ あります。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="九の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-13-s1"/><circle cx="41.88" cy="14.38" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-13-s1"/><use href="#kanji-13-s2"/><circle cx="13.5" cy="45.75" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-14" class="card" aria-labelledby="kanji-14-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-14-title" class="visually-hidden">休</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="休のおてほん"><defs><path id="kanji-14-s1" d="M35,16.5c0.25,1.75,0.25,4.25-0.88,6.8C28.91,35.01,22.37,46.02,10.5,60.29"/><path id="kanji-14-s2" d="M26.28,42.5c0.72,1.25,1.26,3.48,1.26,4.75c0,12.75-0.07,29.88-0.26,42.25c-0.02,1.54-0.04,2.97-0.04,4.25"/><path id="kanji-14-s3" d="M37.65,38.83c2.45,0.97,5.18,0.75,7.73,0.54c11.76-0.97,24.94-3.35,37.49-4.01c2.65-0.14,5.39-0.22,7.99,0.39"/><path id="kanji-14-s4" d="M61.43,14c0.82,0.75,1.87,2.12,1.87,3.7c0,8.8,0.05,53.72-0.12,72.05c-0.03,2.88-0.06,4.91-0.08,5.75"/><path id="kanji-14-s5" d="M62.43,38.32c0,2.18-1.1,4.31-1.9,6.04C54.57,57.4,44.96,71.84,35,78.75"/><path id="kanji-14-s6" d="M64.12,38.08c4.45,8.37,16.21,25.33,24.99,33.19c1.96,1.76,4.35,4.18,6.9,5"/></defs><g><use href="#kanji-14-s1"/><use href="#kanji-14-s2"/><use href="#kanji-14-s3"/><use href="#kanji-14-s4"/><use href="#kanji-14-s5"/><use href="#kanji-14-s6"/></g></svg>
+      <span class="count">6かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>キュウ</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>やす（む）</li><li>やす（まる）</li><li>やす（める）</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span>きの <ruby>下<rp>（</rp><rt>した</rt><rp>）</rp></ruby>で <ruby class="target">休<rp>（</rp><rt>やす</rt><rp>）</rp></ruby>みます。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="休の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-14-s1"/><circle cx="35" cy="16.5" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-14-s1"/><use href="#kanji-14-s2"/><circle cx="26.28" cy="42.5" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-14-s1"/><use class="finished" href="#kanji-14-s2"/><use href="#kanji-14-s3"/><circle cx="37.65" cy="38.83" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-14-s1"/><use class="finished" href="#kanji-14-s2"/><use class="finished" href="#kanji-14-s3"/><use href="#kanji-14-s4"/><circle cx="61.43" cy="14" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-14-s1"/><use class="finished" href="#kanji-14-s2"/><use class="finished" href="#kanji-14-s3"/><use class="finished" href="#kanji-14-s4"/><use href="#kanji-14-s5"/><circle cx="62.43" cy="38.32" r="4"/></svg></li><li><span>6</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-14-s1"/><use class="finished" href="#kanji-14-s2"/><use class="finished" href="#kanji-14-s3"/><use class="finished" href="#kanji-14-s4"/><use class="finished" href="#kanji-14-s5"/><use href="#kanji-14-s6"/><circle cx="64.12" cy="38.08" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-15" class="card" aria-labelledby="kanji-15-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-15-title" class="visually-hidden">玉</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="玉のおてほん"><defs><path id="kanji-15-s1" d="M28.5,23.09c2.95,0.98,5.91,0.53,8.9,0.08c10.77-1.63,21.21-3.33,34.11-4.7c2.78-0.3,5.28-0.62,7.99,0.27"/><path id="kanji-15-s2" d="M52,24.6c1,1.21,2,2.4,2,4.41c0,5.38,0.25,50.24,0.25,57.94"/><path id="kanji-15-s3" d="M28.25,56.12c2.87,0.9,5.86,0.52,8.78,0.16c9.8-1.18,23.9-3.6,33.1-4.57c2.62-0.28,5.52-0.7,8.11,0.01"/><path id="kanji-15-s4" d="M16,90.01c3.95,1.17,7.96,0.72,11.99,0.37c21.05-1.84,37.97-4.1,56.63-4.43c3.9-0.07,8.1-0.22,11.88,0.96"/><path id="kanji-15-s5" d="M72,64c5.43,2.74,10.09,8.57,11.25,12"/></defs><g><use href="#kanji-15-s1"/><use href="#kanji-15-s2"/><use href="#kanji-15-s3"/><use href="#kanji-15-s4"/><use href="#kanji-15-s5"/></g></svg>
+      <span class="count">5かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>ギョク</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>たま</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span><ruby>青<rp>（</rp><rt>あお</rt><rp>）</rp></ruby>い ビー<ruby class="target">玉<rp>（</rp><rt>だま</rt><rp>）</rp></ruby>を みつけました。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="玉の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-15-s1"/><circle cx="28.5" cy="23.09" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-15-s1"/><use href="#kanji-15-s2"/><circle cx="52" cy="24.6" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-15-s1"/><use class="finished" href="#kanji-15-s2"/><use href="#kanji-15-s3"/><circle cx="28.25" cy="56.12" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-15-s1"/><use class="finished" href="#kanji-15-s2"/><use class="finished" href="#kanji-15-s3"/><use href="#kanji-15-s4"/><circle cx="16" cy="90.01" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-15-s1"/><use class="finished" href="#kanji-15-s2"/><use class="finished" href="#kanji-15-s3"/><use class="finished" href="#kanji-15-s4"/><use href="#kanji-15-s5"/><circle cx="72" cy="64" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-16" class="card" aria-labelledby="kanji-16-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-16-title" class="visually-hidden">金</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="金のおてほん"><defs><path id="kanji-16-s1" d="M51.75,11.88c0.25,1.52-0.22,3.57-0.8,4.84C47.73,23.79,33.13,47.1,14.5,58"/><path id="kanji-16-s2" d="M52.25,18.25c9.5,7.5,34.14,30.88,37.21,32.67c3.12,1.82,4.14,2.66,5.54,2.83"/><path id="kanji-16-s3" d="M34.02,47.08c1.69,0.65,3.85,0.36,5.6,0.21c6.91-0.6,14.33-1.69,23.99-2.64c2.07-0.2,4.1-0.4,6.15,0.12"/><path id="kanji-16-s4" d="M30.18,64.96c1.95,0.67,4.47,0.31,6.47,0.12c9.24-0.87,17.42-1.58,31.35-2.53c2.3-0.16,4.68-0.36,6.96,0.08"/><path id="kanji-16-s5" d="M51.47,48.82c0.89,0.85,0.89,3.76,0.89,4.43c0,3.64,0.27,38.71,0.22,39.82"/><path id="kanji-16-s6" d="M31,74.75c3.25,3,7.48,9.27,8.5,12"/><path id="kanji-16-s7" d="M73.01,72.11c0.24,1.14,0.11,2.46-0.54,3.51C70.38,79,66.44,83.22,63,86"/><path id="kanji-16-s8" d="M18.5,94.86c2.88,1.01,6.41,0.4,9.37,0.15c16.55-1.42,32.95-2.12,51.51-3c3.13-0.15,6.32-0.27,9.38,0.59"/></defs><g><use href="#kanji-16-s1"/><use href="#kanji-16-s2"/><use href="#kanji-16-s3"/><use href="#kanji-16-s4"/><use href="#kanji-16-s5"/><use href="#kanji-16-s6"/><use href="#kanji-16-s7"/><use href="#kanji-16-s8"/></g></svg>
+      <span class="count">8かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>キン</li><li>コン</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>かね</li><li>かな</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span>お<ruby class="target">金<rp>（</rp><rt>かね</rt><rp>）</rp></ruby>を さいふに <ruby>入<rp>（</rp><rt>い</rt><rp>）</rp></ruby>れます。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="金の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-16-s1"/><circle cx="51.75" cy="11.88" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use href="#kanji-16-s2"/><circle cx="52.25" cy="18.25" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use class="finished" href="#kanji-16-s2"/><use href="#kanji-16-s3"/><circle cx="34.02" cy="47.08" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use class="finished" href="#kanji-16-s2"/><use class="finished" href="#kanji-16-s3"/><use href="#kanji-16-s4"/><circle cx="30.18" cy="64.96" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use class="finished" href="#kanji-16-s2"/><use class="finished" href="#kanji-16-s3"/><use class="finished" href="#kanji-16-s4"/><use href="#kanji-16-s5"/><circle cx="51.47" cy="48.82" r="4"/></svg></li><li><span>6</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use class="finished" href="#kanji-16-s2"/><use class="finished" href="#kanji-16-s3"/><use class="finished" href="#kanji-16-s4"/><use class="finished" href="#kanji-16-s5"/><use href="#kanji-16-s6"/><circle cx="31" cy="74.75" r="4"/></svg></li><li><span>7</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use class="finished" href="#kanji-16-s2"/><use class="finished" href="#kanji-16-s3"/><use class="finished" href="#kanji-16-s4"/><use class="finished" href="#kanji-16-s5"/><use class="finished" href="#kanji-16-s6"/><use href="#kanji-16-s7"/><circle cx="73.01" cy="72.11" r="4"/></svg></li><li><span>8</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-16-s1"/><use class="finished" href="#kanji-16-s2"/><use class="finished" href="#kanji-16-s3"/><use class="finished" href="#kanji-16-s4"/><use class="finished" href="#kanji-16-s5"/><use class="finished" href="#kanji-16-s6"/><use class="finished" href="#kanji-16-s7"/><use href="#kanji-16-s8"/><circle cx="18.5" cy="94.86" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-17" class="card" aria-labelledby="kanji-17-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-17-title" class="visually-hidden">空</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="空のおてほん"><defs><path id="kanji-17-s1" d="M52.29,12c0.96,0.75,1.7,2,1.7,3.64c0,3.36-0.08,7.61-0.08,10.67"/><path id="kanji-17-s2" d="M27.07,27.75c0,3.34-1.57,8.5-4.63,15.25"/><path id="kanji-17-s3" d="M27.65,30c18.85-2.75,40.6-5.12,52.95-5.75c9.9-0.5,4.15,5-0.6,8.75"/><path id="kanji-17-s4" d="M41.51,39c0.24,1.5-0.01,2.38-0.67,3.76C38.17,48.4,33.38,55.88,25,61.25"/><path id="kanji-17-s5" d="M59.76,32.97c0.94,1.02,1.43,2.47,1.49,4.03c0.12,3.47,0.06,6.75,0.06,9.48c0,5.77,1.69,7.33,11.45,7.33c5.5,0,10.54-1.04,12.25-1.56"/><path id="kanji-17-s6" d="M32.29,68.97c2.46,1.03,5.63,0.46,7.97,0.22c7.7-0.76,18.13-2.01,27.36-2.76c2.53-0.21,5.16-0.53,7.62,0.32"/><path id="kanji-17-s7" d="M53.08,70.45c0.67,0.8,0.96,2.05,0.96,3.5c0,5.56-0.1,14.66-0.1,16.3"/><path id="kanji-17-s8" d="M19.5,92.55c3.17,1.27,6.19,1,9.52,0.7c13.57-1.2,37.71-3.53,54.11-4.35c3.19-0.16,6.33-0.28,9.37,0.9"/></defs><g><use href="#kanji-17-s1"/><use href="#kanji-17-s2"/><use href="#kanji-17-s3"/><use href="#kanji-17-s4"/><use href="#kanji-17-s5"/><use href="#kanji-17-s6"/><use href="#kanji-17-s7"/><use href="#kanji-17-s8"/></g></svg>
+      <span class="count">8かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>クウ</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>そら</li><li>あ（く）</li><li>あ（ける）</li><li>から</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span><ruby>青<rp>（</rp><rt>あお</rt><rp>）</rp></ruby>い <ruby class="target">空<rp>（</rp><rt>そら</rt><rp>）</rp></ruby>を <ruby>見上<rp>（</rp><rt>みあ</rt><rp>）</rp></ruby>げます。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="空の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-17-s1"/><circle cx="52.29" cy="12" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use href="#kanji-17-s2"/><circle cx="27.07" cy="27.75" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use class="finished" href="#kanji-17-s2"/><use href="#kanji-17-s3"/><circle cx="27.65" cy="30" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use class="finished" href="#kanji-17-s2"/><use class="finished" href="#kanji-17-s3"/><use href="#kanji-17-s4"/><circle cx="41.51" cy="39" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use class="finished" href="#kanji-17-s2"/><use class="finished" href="#kanji-17-s3"/><use class="finished" href="#kanji-17-s4"/><use href="#kanji-17-s5"/><circle cx="59.76" cy="32.97" r="4"/></svg></li><li><span>6</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use class="finished" href="#kanji-17-s2"/><use class="finished" href="#kanji-17-s3"/><use class="finished" href="#kanji-17-s4"/><use class="finished" href="#kanji-17-s5"/><use href="#kanji-17-s6"/><circle cx="32.29" cy="68.97" r="4"/></svg></li><li><span>7</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use class="finished" href="#kanji-17-s2"/><use class="finished" href="#kanji-17-s3"/><use class="finished" href="#kanji-17-s4"/><use class="finished" href="#kanji-17-s5"/><use class="finished" href="#kanji-17-s6"/><use href="#kanji-17-s7"/><circle cx="53.08" cy="70.45" r="4"/></svg></li><li><span>8</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-17-s1"/><use class="finished" href="#kanji-17-s2"/><use class="finished" href="#kanji-17-s3"/><use class="finished" href="#kanji-17-s4"/><use class="finished" href="#kanji-17-s5"/><use class="finished" href="#kanji-17-s6"/><use class="finished" href="#kanji-17-s7"/><use href="#kanji-17-s8"/><circle cx="19.5" cy="92.55" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-18" class="card" aria-labelledby="kanji-18-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-18-title" class="visually-hidden">月</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="月のおてほん"><defs><path id="kanji-18-s1" d="M34.25,16.25c1,1,1.48,2.38,1.5,4c0.38,33.62,2.38,59.38-11,73.25"/><path id="kanji-18-s2" d="M36.25,19c4.12-0.62,31.49-4.78,33.25-5c4-0.5,5.5,1.12,5.5,4.75c0,2.76-0.5,49.25-0.5,69.5c0,13-6.25,4-8.75,1.75"/><path id="kanji-18-s3" d="M37.25,38c10.25-1.5,27.25-3.75,36.25-4.5"/><path id="kanji-18-s4" d="M37,58.25c8.75-1.12,27-3.5,36.25-4"/></defs><g><use href="#kanji-18-s1"/><use href="#kanji-18-s2"/><use href="#kanji-18-s3"/><use href="#kanji-18-s4"/></g></svg>
+      <span class="count">4かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>ゲツ</li><li>ガツ</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>つき</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span>よるに <ruby class="target">月<rp>（</rp><rt>つき</rt><rp>）</rp></ruby>が <ruby>見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>えました。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="月の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-18-s1"/><circle cx="34.25" cy="16.25" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-18-s1"/><use href="#kanji-18-s2"/><circle cx="36.25" cy="19" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-18-s1"/><use class="finished" href="#kanji-18-s2"/><use href="#kanji-18-s3"/><circle cx="37.25" cy="38" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-18-s1"/><use class="finished" href="#kanji-18-s2"/><use class="finished" href="#kanji-18-s3"/><use href="#kanji-18-s4"/><circle cx="37" cy="58.25" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-19" class="card" aria-labelledby="kanji-19-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-19-title" class="visually-hidden">犬</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="犬のおてほん"><defs><path id="kanji-19-s1" d="M18.38,46.36c2.37,0.64,5.38,0.73,7.74,0.47c14.39-1.58,36.51-4.46,51.25-5.75c2.51-0.22,6-0.33,7.89,0.42"/><path id="kanji-19-s2" d="M50.25,15.75c1,1.08,1.61,2.16,1.74,4.32C53.75,48.25,46.5,79.75,17,92.25"/><path id="kanji-19-s3" d="M51.5,45c8.29,11.97,23.78,31.58,35.16,41.85c2.37,2.14,4.59,4.15,8.09,5.4"/><path id="kanji-19-s4" d="M67.33,20.25c6.9,3.89,8.78,6.85,10.92,10.5"/></defs><g><use href="#kanji-19-s1"/><use href="#kanji-19-s2"/><use href="#kanji-19-s3"/><use href="#kanji-19-s4"/></g></svg>
+      <span class="count">4かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>ケン</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>いぬ</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span><ruby class="target">犬<rp>（</rp><rt>いぬ</rt><rp>）</rp></ruby>が しっぽを ふります。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="犬の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-19-s1"/><circle cx="18.38" cy="46.36" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-19-s1"/><use href="#kanji-19-s2"/><circle cx="50.25" cy="15.75" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-19-s1"/><use class="finished" href="#kanji-19-s2"/><use href="#kanji-19-s3"/><circle cx="51.5" cy="45" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-19-s1"/><use class="finished" href="#kanji-19-s2"/><use class="finished" href="#kanji-19-s3"/><use href="#kanji-19-s4"/><circle cx="67.33" cy="20.25" r="4"/></svg></li></ol>
+  </div>
+</article>
+<article id="kanji-20" class="card" aria-labelledby="kanji-20-title">
+  <div class="summary">
+    <div class="model">
+      <h2 id="kanji-20-title" class="visually-hidden">見</h2>
+      <svg class="hero ink" viewBox="0 0 109 109" role="img" aria-label="見のおてほん"><defs><path id="kanji-20-s1" d="M32.5,15.46c0.96,0.96,1.18,2.1,1.18,3.52c0,1.12,0.07,27.43-0.02,39.27c-0.02,3.12-0.02,5.21,0.02,5.5"/><path id="kanji-20-s2" d="M34.65,17.15c9.23-1.27,22.23-2.65,31.1-3.65c2.99-0.34,4.26,1.01,4.26,3.55c0,2.5-0.1,28.08-0.14,38.96c-0.01,2.91-0.02,4.75-0.02,4.79"/><path id="kanji-20-s3" d="M34.84,31.1c7.28-0.6,25.03-2.98,33.9-3.38"/><path id="kanji-20-s4" d="M34.86,44.63C43.38,44,59,42.12,68.6,41.51"/><path id="kanji-20-s5" d="M34.71,59.66C44.5,59,58.38,57.5,68.45,57.03"/><path id="kanji-20-s6" d="M41.99,66.75c0.26,1.5,0.01,2.99-0.41,4.04c-2.7,6.83-13.83,20.83-28.41,27.87"/><path id="kanji-20-s7" d="M54.49,61.37c1.07,1.07,1.33,2.59,1.38,4.43c0.2,8.19,0.04,6.2,0.04,18.2c0,10.12,1.23,11.53,18.54,11.53c18.81,0,19.81-1.53,19.81-10.12"/></defs><g><use href="#kanji-20-s1"/><use href="#kanji-20-s2"/><use href="#kanji-20-s3"/><use href="#kanji-20-s4"/><use href="#kanji-20-s5"/><use href="#kanji-20-s6"/><use href="#kanji-20-s7"/></g></svg>
+      <span class="count">7かく</span>
+    </div>
+    <div class="content">
+      <dl class="readings">
+        <div><dt>おんよみ</dt><dd><ul><li>ケン</li></ul></dd></div>
+        <div><dt>くんよみ</dt><dd><ul><li>み（る）</li><li>み（える）</li><li>み（せる）</li></ul></dd></div>
+      </dl>
+      <p class="example"><span class="label">れいぶん</span><span>みんなで えほんを <ruby class="target">見<rp>（</rp><rt>み</rt><rp>）</rp></ruby>ます。</span></p>
+    </div>
+  </div>
+  <div class="order">
+    <div class="order-head">
+      <h3>かきじゅん</h3>
+      <button type="button" aria-label="見の かきじゅんを みる" hidden>▶ うごきで みる</button>
+      <span class="visually-hidden" role="status"></span>
+    </div>
+    <ol class="frames"><li><span>1</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use href="#kanji-20-s1"/><circle cx="32.5" cy="15.46" r="4"/></svg></li><li><span>2</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-20-s1"/><use href="#kanji-20-s2"/><circle cx="34.65" cy="17.15" r="4"/></svg></li><li><span>3</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-20-s1"/><use class="finished" href="#kanji-20-s2"/><use href="#kanji-20-s3"/><circle cx="34.84" cy="31.1" r="4"/></svg></li><li><span>4</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-20-s1"/><use class="finished" href="#kanji-20-s2"/><use class="finished" href="#kanji-20-s3"/><use href="#kanji-20-s4"/><circle cx="34.86" cy="44.63" r="4"/></svg></li><li><span>5</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-20-s1"/><use class="finished" href="#kanji-20-s2"/><use class="finished" href="#kanji-20-s3"/><use class="finished" href="#kanji-20-s4"/><use href="#kanji-20-s5"/><circle cx="34.71" cy="59.66" r="4"/></svg></li><li><span>6</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-20-s1"/><use class="finished" href="#kanji-20-s2"/><use class="finished" href="#kanji-20-s3"/><use class="finished" href="#kanji-20-s4"/><use class="finished" href="#kanji-20-s5"/><use href="#kanji-20-s6"/><circle cx="41.99" cy="66.75" r="4"/></svg></li><li><span>7</span><svg class="frame ink" viewBox="0 0 109 109" aria-hidden="true"><use class="finished" href="#kanji-20-s1"/><use class="finished" href="#kanji-20-s2"/><use class="finished" href="#kanji-20-s3"/><use class="finished" href="#kanji-20-s4"/><use class="finished" href="#kanji-20-s5"/><use class="finished" href="#kanji-20-s6"/><use href="#kanji-20-s7"/><circle cx="54.49" cy="61.37" r="4"/></svg></li></ol>
+  </div>
+</article>
+</main>
+<footer>
+<p>漢字の一覧は文部科学省の<a href="https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/09/26/1413522_001.pdf#page=44">学年別漢字配当表</a>によります。読みは常用漢字表を基に掲載しています。</p>
+<p>筆順図・アニメーションは <a href="https://kanjivg.tagaini.net/">KanjiVG</a>（© Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>）の筆画データを使用し、色・始点・コマ送り表示を加えました。改変した筆順図・アニメーションも同ライセンスです。</p>
+</footer>
+<script>
+for (const card of document.querySelectorAll('.card')) {
+  const button = card.querySelector('button');
+  const hero = card.querySelector('.hero');
+  const strokes = [...hero.querySelectorAll('g use')];
+  const status = card.querySelector('[role=status]');
+  let animations = [];
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    animations.forEach(animation => animation.cancel());
+    hero.classList.add('playing');
+    status.textContent = 'かきじゅんを さいせいちゅう';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const duration = reduced ? 1 : 400;
+    const interval = reduced ? 350 : 470;
+    animations = strokes.map((stroke, i) => {
+      const length = hero.querySelector(stroke.getAttribute('href')).getTotalLength() + 1;
+      stroke.style.strokeDasharray = String(length);
+      return stroke.animate([
+        {strokeDashoffset: length, opacity: 0, offset: 0},
+        {strokeDashoffset: length, opacity: 1, offset: .025},
+        {strokeDashoffset: 0, opacity: 1, offset: 1}
+      ], {duration, delay: i * interval, fill: 'both'});
+    });
+    animations.at(-1).onfinish = () => {
+      hero.classList.remove('playing');
+      status.textContent = 'さいせい おわり';
+    };
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算数チャレンジ第20回テスト編</title>
+<style>
+:root{color-scheme:light;--ink:#172c36;--muted:#435b65;--paper:#fff;--bg:#eff4f2;--accent:#005f55;--line:#ceddd8;--lite:#deefe8;font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;line-height:1.7}header{background:#123d3a;color:#fff;padding:2.5rem max(1rem,calc((100% - 880px)/2))}header p{margin:0;color:#d3eee6}h1{font-size:clamp(1.8rem,5vw,2.65rem);line-height:1.25;margin:.5rem 0}main{max-width:920px;margin:auto;padding:1rem 1rem 4rem}section{background:var(--paper);padding:clamp(1rem,4vw,2rem);margin:.9rem 0 1.4rem;border:1px solid var(--line);border-radius:14px}h2{margin:0 0 .75rem;line-height:1.35;font-size:1.35rem}h3{font-size:1.07rem;margin:1.4rem 0 .35rem}p{margin:.55rem 0}.note,.unit{color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin:1rem 0}.controls label{display:grid;min-width:10rem;flex:1}.controls output{font-weight:700}input[type=range]{accent-color:var(--accent);width:100%}#visual{background:#f4faf7;padding:1rem;border-radius:8px;overflow-wrap:anywhere}#drawing{display:grid;gap:.45rem}canvas{display:block;width:min(100%,560px);height:auto;background:#fff;border:1px solid var(--line)}.bar{display:flex;min-height:26px;max-width:100%;border:1px solid #438278;border-radius:4px;overflow:hidden}.tile{flex:1;background:#fff;border-right:1px solid #8fbab0}.tile:last-child{border:0}.fill{background:#1d8274}.alt{background:#e7b459}.dots{display:flex;gap:.28rem;flex-wrap:wrap}.dot{width:13px;height:13px;background:#1d8274;border-radius:50%}ol{padding-left:1.7rem}li{padding:.85rem 0;border-bottom:1px solid var(--line);padding-left:.2rem}label.prompt{display:block;font-weight:650}input.answer,textarea{font:inherit;color:inherit;max-width:100%;padding:.55rem .7rem;border:1px solid #7f9895;border-radius:6px;background:white}input.answer{width:15rem;margin:.35rem .55rem .2rem 0}textarea{display:block;width:100%;min-height:6rem;margin:.4rem 0 1rem}button{font:inherit;font-weight:700;background:var(--accent);color:white;border:0;border-radius:7px;padding:.65rem 1.05rem;cursor:pointer}summary{cursor:pointer;color:var(--accent);font-weight:700}details{margin:.5rem 0}.result{margin:.5rem 0 0;padding:.5rem .7rem;background:var(--lite);border-radius:5px}.wrong{background:#fbefdc}.score{font-weight:750;font-size:1.15rem}.score:empty{display:none}.score:not(:empty){padding:.65rem;background:var(--lite);border-radius:6px}a{color:var(--accent)}:focus-visible{outline:3px solid #b05b04;outline-offset:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><p id="edition"></p><h1 id="title"></h1><p id="subtitle"></p></header>
+<main>
+<noscript>ブラウザでJavaScriptを有効にして開いてください。</noscript>
+<section id="learn" hidden><h2>考え方</h2><p id="concept"></p><h3>図を動かしてみよう</h3><div class="controls" id="controls"></div><div id="visual"><div id="drawing"></div><p id="caption" aria-live="polite"></p></div><h3>例題</h3><p id="example"></p><p id="work"></p></section>
+<section><h2>問題</h2><p class="note" id="instructions"></p><form id="quiz"><h3 id="basic-title"></h3><ol id="basic"></ol><h3 id="advanced-title"></h3><ol id="advanced" start="11"></ol><p class="score" id="score" tabindex="-1" role="status"></p><button type="submit" id="grade">まとめて採点</button></form></section>
+<section><h2>理解度確認</h2><p id="check-note"></p><label for="reflection" id="check"></label><textarea id="reflection" placeholder="式や図の考え方を、自分の言葉で書こう"></textarea><details id="reflection-guide"><summary>説明の例を確認</summary><p id="guide"></p></details></section>
+</main>
+<script>
+const data = {"no":"20","test":true,"title":"比とは何か","questions":[{"prompt":"赤が6個、青が6個。赤：青を「:」で入力しよう。","answer":"1:1","method":"赤を左、青を右に置く。同じ関係を表す比も正解。","unit":""},{"prompt":"6：4 の比の値は？ 分数で答えよう。","answer":"3/2","method":"前の数÷後ろの数。","unit":""},{"prompt":"白：黒＝6：8。全体のうち白の割合を分数で答えよう。","answer":"3/7","method":"比の合計（白＋黒）を分母にする。","unit":""},{"prompt":"赤が7個、青が3個。赤：青を「:」で入力しよう。","answer":"7:3","method":"赤を左、青を右に置く。同じ関係を表す比も正解。","unit":""},{"prompt":"7：7 の比の値は？ 分数で答えよう。","answer":"1/1","method":"前の数÷後ろの数。","unit":""},{"prompt":"白：黒＝7：5。全体のうち白の割合を分数で答えよう。","answer":"7/12","method":"比の合計（白＋黒）を分母にする。","unit":""},{"prompt":"赤が8個、青が6個。赤：青を「:」で入力しよう。","answer":"4:3","method":"赤を左、青を右に置く。同じ関係を表す比も正解。","unit":""},{"prompt":"8：4 の比の値は？ 分数で答えよう。","answer":"2/1","method":"前の数÷後ろの数。","unit":""},{"prompt":"白：黒＝8：8。全体のうち白の割合を分数で答えよう。","answer":"1/2","method":"比の合計（白＋黒）を分母にする。","unit":""},{"prompt":"赤が9個、青が3個。赤：青を「:」で入力しよう。","answer":"3:1","method":"赤を左、青を右に置く。同じ関係を表す比も正解。","unit":""},{"prompt":"赤：青＝6：6。青が18個のとき、赤は何個？","answer":18,"method":"青の倍率は3。赤にも同じ倍率をかける。","unit":"個"},{"prompt":"A：B＝6：4。BからAを見た倍と逆に、BはAの何倍？ 分数で答えよう。","answer":"2/3","method":"今回はAが基準なので B÷A。","unit":"倍"},{"prompt":"赤：青＝7：6。青が18個のとき、赤は何個？","answer":21,"method":"青の倍率は3。赤にも同じ倍率をかける。","unit":"個"},{"prompt":"A：B＝7：4。BからAを見た倍と逆に、BはAの何倍？ 分数で答えよう。","answer":"4/7","method":"今回はAが基準なので B÷A。","unit":"倍"},{"prompt":"赤：青＝8：6。青が18個のとき、赤は何個？","answer":24,"method":"青の倍率は3。赤にも同じ倍率をかける。","unit":"個"}],"check":["赤：青＝5：9。青が27個のとき、赤は何個？ 答えを出すまでの考え方を、式や言葉で説明しよう。","青の倍率は3。赤にも同じ倍率をかける。 答えは 15個。"]};
+const get = id => document.getElementById(id);
+const element = (name, cls, text) => {
+  const node = document.createElement(name);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+const fmt = number => Number(number.toFixed(9)).toString();
+const normalize = text => text.normalize('NFKC').trim().replace(/\s/g,'').replace(/[−－]/g,'-').toUpperCase();
+function numeric(text) {
+  const parts = text.split('/');
+  if (parts.length > 2 || !parts.every(part => /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(part))) return NaN;
+  return Number(parts[0]) / (parts.length === 2 ? Number(parts[1]) : 1);
+}
+function correct(value, expected, unit = '', strictRatio = false) {
+  let given = normalize(value);
+  if (unit && given.endsWith(normalize(unit))) given = given.slice(0,-normalize(unit).length);
+  const target = normalize(String(expected));
+  if (target.includes(':')) {
+    const parts = given.split(':');
+    if (parts.length !== 2 || !parts.every(part => numeric(part) > 0)) return false;
+    if (strictRatio) return parts.every((part,i)=>numeric(part) === numeric(target.split(':')[i]) && /^\d+$/.test(part));
+    return Math.abs(numeric(parts[0])/numeric(parts[1])-numeric(target.replace(':','/'))) < 1e-10;
+  }
+  const number = numeric(target);
+  if (!Number.isFinite(number)) return given === target;
+  return Math.abs(numeric(given) - number) < 1e-9;
+}
+const edition = data.test ? 'テスト編' : '学び編';
+get('edition').textContent = '算数チャレンジ ／ 第' + data.no + '回 ／ ' + edition;
+get('title').textContent = data.title;
+get('subtitle').textContent = data.test ? '基本10問・応用5問 ／ 100点満点' : '考え方を図で確かめ、15問で練習しよう。';
+get('instructions').textContent = '数値は単位をつけずに入力できます。分数は 3/4、比は 2:3 の形で入力してください。選択式は指定の語を入力します。';
+get('basic-title').textContent = data.test ? '基本問題（1問5点）' : '基本問題（10問）';
+get('advanced-title').textContent = data.test ? '応用問題（1問10点）' : '応用問題（5問）';
+get('check-note').textContent = data.test ? '記述は100点の採点とは別です。採点後、説明例と照らし合わせましょう。' : '書き終えたら、説明の例と自分の考えを比べよう。';
+get('check').textContent = data.check[0];
+get('guide').textContent = data.check[1];
+get('reflection-guide').hidden = data.test;
+const rows = data.questions.map((question, index) => {
+  const row = element('li');
+  const label = element('label','prompt',question.prompt);
+  const input = element('input','answer');
+  input.id = 'answer-' + (index+1);
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  label.htmlFor = input.id;
+  const info = element('p','result');
+  info.hidden = true;
+  const show = () => {
+    const ok = correct(input.value, question.answer, question.unit, question.prompt.includes('最も簡単'));
+    const state = ok ? '正解' : input.value.trim() ? 'もう一度確認' : '未回答';
+    info.textContent = state + ' ｜ 答え　' + (typeof question.answer === 'number' ? fmt(question.answer) : question.answer) + question.unit + '。' + question.method;
+    info.classList.toggle('wrong',!ok);
+    info.hidden = false;
+    return ok;
+  };
+  row.append(label,input,element('span','unit',question.unit));
+  if (!data.test) {
+    const button = element('button','','答え合わせ');
+    button.type = 'button';
+    button.addEventListener('click', show);
+    row.append(button);
+  }
+  row.append(info);
+  get(index < 10 ? 'basic' : 'advanced').append(row);
+  return {input,show};
+});
+get('quiz').addEventListener('submit', event => {
+  event.preventDefault();
+  let points = 0, count = 0;
+  rows.forEach(({input,show}, i) => {
+    if (show()) { count++; points += i < 10 ? 5 : 10; }
+    if (data.test) input.readOnly = true;
+  });
+  const rank = points === 100 ? '完全クリア' : points >= 90 ? '合格' : points >= 80 ? 'あと少し' : points >= 60 ? '学び編を復習' : '基礎から復習';
+  get('score').textContent = data.test ? points + ' / 100点 ｜ ' + rank + ' ｜ 正解 ' + count + ' / 15問' : '正解 ' + count + ' / 15問';
+  get('reflection-guide').hidden = false;
+  if (data.test) get('grade').disabled = true;
+  get('score').focus();
+});
+
+function bar(drawing, total, filled, width = 100, second = 0) {
+  const strip = element('div','bar');
+  strip.style.width = width+'%';
+  for (let i=0; i<total; i++) strip.append(element('span','tile'+(i<filled?' fill':i<filled+second?' alt':'')));
+  drawing.append(strip);
+}
+function graph(drawing, mode, x, k) {
+  const canvas = element('canvas');
+  canvas.width = 560;
+  canvas.height = 330;
+  canvas.setAttribute('aria-label','横軸x、縦軸yの座標グラフ。選んだ点の値は図の下に表示。');
+  canvas.setAttribute('role','img');
+  drawing.append(canvas);
+  const ctx = canvas.getContext('2d');
+  const X = value => 280+value*39;
+  const Y = value => 165-value*12;
+  function line(x1,y1,x2,y2,color,width=1) {
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  }
+  ctx.font='13px sans-serif';
+  ctx.fillStyle='#243c44';
+  for(let i=-6;i<=6;i++){
+    line(X(i),Y(12),X(i),Y(-12),i===0?'#435b65':'#dbe7e4');
+    if(i)ctx.fillText(i,X(i)-5,Y(0)+16);
+  }
+  for(let i=-12;i<=12;i+=3){
+    line(X(-6),Y(i),X(6),Y(i),i===0?'#435b65':'#dbe7e4');
+    if(i)ctx.fillText(i,X(-6)-30,Y(i)+5);
+  }
+  ctx.fillText('x',X(6)+15,Y(0)+4);
+  ctx.fillText('y',X(0)+9,Y(12)-5);
+  ctx.fillText('0',X(0)+8,Y(0)+16);
+  const traces = [];
+  if(mode!=='inverse')traces.push([n=>k*n,'#006b59']);
+  if(mode!=='direct')traces.push([n=>(mode==='both'?k*3:k)/n,'#a4470b']);
+  ctx.save();
+  ctx.beginPath();ctx.rect(X(-6),Y(12),X(6)-X(-6),Y(-12)-Y(12));ctx.clip();
+  traces.forEach(([fn,color])=>{
+    [-1,1].forEach(sign=>{
+      let previous=.02*sign;
+      for(let i=2;i<=300;i++){
+        const next=i*.02*sign;
+        line(X(previous),Y(fn(previous)),X(next),Y(fn(next)),color,2);
+        previous=next;
+      }
+    });
+    ctx.fillStyle=color;
+    ctx.beginPath();ctx.arc(X(x),Y(fn(x)),5,0,Math.PI*2);ctx.fill();
+  });
+  ctx.restore();
+}
+function diagram() {
+  const mode = data.model;
+  const settings = {
+    groups:[['1組分',1,8,4],['組の数',1,8,3]],
+    divide:[['分ける人数・容器の数',1,6,3],['分けた後の1つ分',1,8,4]],
+    bars:[['もとにする長さ',1,8,4],['倍率',1,5,2]],
+    decimal:[['取る目盛りの数',1,10,3],['1を分ける目盛りの数',10,10,10]],
+    fraction:[['取る区画の数（分子）',1,10,3],['1あたりの区画数（分母）',2,10,4]],
+    percent:[['割合（%）',0,100,50,5],['もとにする量',100,1000,400,100]],
+    rate:[['1単位あたりの量',1,9,4],['単位の数',1,8,3]],
+    ratio:[['前の数（A）',1,9,2],['後ろの数（B）',1,9,3]],
+    direct:[['x（横軸）',-3,3,2],['比例定数 a',-3,3,2]],
+    inverse:[['x（0以外の横軸）',-6,6,3],['一定の積 a',-12,12,12]],
+    both:[['x（0以外の横軸）',-3,3,2],['比例の定数 a',-3,3,2]]
+  };
+  const ranges = settings[mode].filter(([,min,max]) => min !== max).map(([name,min,max,value,step]) => {
+    const label=element('label','',''+name);
+    const input=element('input');
+    const output=element('output','',value);
+    input.type='range'; input.min=min; input.max=max; input.step=step||1; input.value=value;
+    label.append(input,output);
+    get('controls').append(label);
+    input.addEventListener('input',()=>draw(input));
+    return {input,output};
+  });
+  function draw(changed) {
+    const plotting=['direct','inverse','both'].includes(mode);
+    if(plotting && changed && Number(changed.value)===0 && (changed===ranges[1].input || mode!=='direct')) {
+      changed.value=Number(changed.dataset.previous)<0?1:-1;
+    }
+    ranges.forEach(({input,output})=>{output.textContent=input.value;input.dataset.previous=input.value;});
+    const [a,b=10]=ranges.map(({input})=>Number(input.value));
+    const drawing=get('drawing');
+    drawing.replaceChildren();
+    let caption;
+    switch(mode){
+      case 'groups':
+      case 'divide': {
+        const size=mode==='divide'?b:a, groups=mode==='divide'?a:b;
+        for(let i=0;i<groups;i++){
+          const row=element('div','dots');row.setAttribute('aria-hidden','true');
+          for(let j=0;j<size;j++)row.append(element('span','dot'));
+          drawing.append(row);
+        }
+        caption=mode==='divide'?a*b+'個を'+a+'組に等分すると '+a*b+'÷'+a+'＝'+b+'。'+b+'個ずつに分けても、'+a+'組と読める。':Array(b).fill(a).join('＋')+' ＝ '+a+' × '+b+' ＝ '+a*b;
+        break;
+      }
+      case 'bars':
+        bar(drawing,1,1,100/b);
+        bar(drawing,b,b);
+        caption='上がもとにする '+a+'。下はその '+b+' 倍で '+a*b+'。';
+        break;
+      case 'decimal':
+        bar(drawing,10,a);
+        caption='1を10等分したうち '+a+' 目盛り。'+a+'/10 ＝ '+fmt(a/10)+'。';
+        if(data.no==='07')caption+=' これを0.5倍すると '+fmt(a/10*.5)+'。';
+        if(data.no==='08')caption+=' この中に0.1が '+a+'個入るので '+fmt(a/10)+'÷0.1＝'+a+'。';
+        break;
+      case 'fraction':
+        for(let i=0;i<Math.ceil(a/b);i++)bar(drawing,b,Math.min(b,a-i*b));
+        caption=a+'/'+b+' は、1を'+b+'等分した区画'+a+'つ分。'+(data.no==='10'?'各区画を2つに分ければ同じ長さを '+2*a+'/'+2*b+' と表せる。':'');
+        break;
+      case 'percent':
+        bar(drawing,20,a/5);
+        caption='色の部分 '+a+'% ＝ '+fmt(a/100)+' ＝ '+a+'/100。'+b+' × '+fmt(a/100)+' ＝ '+fmt(a*b/100)+'。';
+        if(a>0 && data.no==='14')caption+=' 逆に '+fmt(a*b/100)+'÷'+fmt(a/100)+'＝'+b+'。';
+        if(data.no==='15')caption+=' ここを値引き分と見ると、支払額は '+fmt(b-a*b/100)+'。';
+        break;
+      case 'rate':
+        for(let i=0;i<b;i++)bar(drawing,a,a,a/9*100);
+        caption='1単位分 '+a+'、'+b+'単位分で '+a*b+'。逆に合計 '+a*b+'÷'+b+'＝'+a+'。';
+        if(data.no==='18'||data.no==='19')caption+=' 1分に '+a+' m進むなら '+b+'分で '+a*b+' m、1時間で '+a*60+' m。';
+        break;
+      case 'ratio':
+        bar(drawing,a+b,a,100,b);
+        caption='緑がA、黄がB。A：B＝'+a+'：'+b+'。全'+(a+b)+'区画のうちAは'+a+'区画。各区画を2倍にしても同じ比。';
+        break;
+      default:
+        graph(drawing,mode,a,b);
+        if(mode==='direct')caption='緑の直線 y＝'+b+'x。点 ('+a+', '+a*b+')。'+(a?' y÷x＝'+b+'。':' 原点を通る。');
+        if(mode==='inverse')caption='茶色の曲線 y＝'+b+'/x。x＝'+a+'でy＝'+fmt(b/a)+'。xy＝'+b+'。';
+        if(mode==='both')caption='x＝'+a+'。緑の比例ではy＝'+a*b+'、y÷x＝'+b+'。茶色の反比例ではy＝'+fmt(b*3/a)+'、xy＝'+b*3+'。';
+    }
+    get('caption').textContent=caption;
+  }
+  draw();
+}
+if (!data.test) {
+  get('learn').hidden=false;
+  get('concept').textContent=data.concept;
+  get('example').textContent=data.example.prompt;
+  get('work').textContent=data.example.method+' 答えは '+data.example.answer+data.example.unit+'。';
+  diagram();
+}
+</script>
+
+</body>
+</html>
